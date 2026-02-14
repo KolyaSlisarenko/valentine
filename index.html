@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Валентинка</title>
+    <style>
+      :root {
+        --bg-a: #ffe9f2;
+        --bg-b: #ffe8d2;
+        --bg-c: #ffd5e8;
+        --rose: #dc2f68;
+        --rose-deep: #9f1f48;
+        --paper: #fff9f1;
+        --ink: #612139;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow: hidden;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 12% 8%, #fff7cc 0%, transparent 32%),
+          radial-gradient(circle at 88% 14%, #ffd8f2 0%, transparent 34%),
+          linear-gradient(140deg, var(--bg-a), var(--bg-b) 48%, var(--bg-c));
+        display: grid;
+        place-items: center;
+      }
+
+      .aurora {
+        position: fixed;
+        inset: -15vmax;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(circle at 30% 40%, rgba(255, 176, 205, 0.35), transparent 45%),
+          radial-gradient(circle at 70% 55%, rgba(255, 213, 158, 0.3), transparent 42%);
+        filter: blur(24px);
+        animation: drift 16s ease-in-out infinite alternate;
+      }
+
+      @keyframes drift {
+        from {
+          transform: translate3d(-2%, -1%, 0) scale(1);
+        }
+        to {
+          transform: translate3d(2%, 1.5%, 0) scale(1.08);
+        }
+      }
+
+      .hearts,
+      .sparkles,
+      .burst {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .heart {
+        position: absolute;
+        bottom: -10vh;
+        width: 20px;
+        height: 20px;
+        background: rgba(220, 47, 104, 0.72);
+        transform: rotate(45deg);
+        animation: floatUp linear infinite;
+        filter: drop-shadow(0 0 8px rgba(220, 47, 104, 0.35));
+      }
+
+      .heart::before,
+      .heart::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .heart::before {
+        top: -50%;
+        left: 0;
+      }
+
+      .heart::after {
+        left: -50%;
+        top: 0;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(45deg) scale(0.5);
+          opacity: 0;
+        }
+        12% {
+          opacity: 0.95;
+        }
+        100% {
+          transform: translate3d(var(--x-drift), -125vh, 0) rotate(45deg) scale(1.25);
+          opacity: 0;
+        }
+      }
+
+      .sparkle {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        box-shadow: 0 0 9px rgba(255, 255, 255, 0.9);
+        animation: twinkle linear infinite;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0.3);
+        }
+        45% {
+          opacity: 1;
+          transform: scale(1.1);
+        }
+      }
+
+      .scene {
+        position: relative;
+        z-index: 2;
+        width: min(92vw, 740px);
+        perspective: 1700px;
+        animation: sceneIn 1s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+      }
+
+      @keyframes sceneIn {
+        from {
+          opacity: 0;
+          transform: translateY(22px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .title {
+        text-align: center;
+        margin-bottom: 8px;
+        font-size: clamp(1.2rem, 2.6vw, 2rem);
+        letter-spacing: 0.04em;
+        color: #7b1f44;
+        text-shadow: 0 6px 22px rgba(178, 63, 102, 0.22);
+      }
+
+      .hint {
+        text-align: center;
+        margin-bottom: 16px;
+        font-size: 0.92rem;
+        letter-spacing: 0.03em;
+        opacity: 0.92;
+      }
+
+      .card {
+        width: min(90vw, 560px);
+        aspect-ratio: 5 / 3.2;
+        margin: 0 auto;
+        position: relative;
+        cursor: pointer;
+        transform-style: preserve-3d;
+        transition: transform 0.55s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px) rotateX(2.5deg);
+      }
+
+      .envelope {
+        position: absolute;
+        inset: 0;
+        border-radius: 16px;
+        background: linear-gradient(160deg, #ffc3dc, #ff9ec6);
+        box-shadow:
+          0 28px 45px rgba(120, 25, 60, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        overflow: hidden;
+      }
+
+      .envelope::before,
+      .envelope::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        width: 52%;
+        height: 60%;
+        background: rgba(255, 138, 186, 0.58);
+      }
+
+      .envelope::before {
+        left: 0;
+        clip-path: polygon(0 100%, 100% 100%, 100% 0);
+      }
+
+      .envelope::after {
+        right: 0;
+        clip-path: polygon(0 100%, 100% 100%, 0 0);
+      }
+
+      .flap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 56%;
+        background: linear-gradient(165deg, #ff9cc5, #ff7fb2);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top;
+        transition: transform 1s cubic-bezier(0.17, 0.84, 0.35, 1);
+        z-index: 5;
+      }
+
+      .seal {
+        position: absolute;
+        left: 50%;
+        top: 42%;
+        width: 54px;
+        height: 54px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #ffeff7, #f14b87 68%);
+        box-shadow: 0 8px 14px rgba(164, 28, 73, 0.36);
+        z-index: 6;
+        display: grid;
+        place-items: center;
+        transition: transform 0.55s ease, opacity 0.35s ease;
+      }
+
+      .seal::before {
+        content: "❤";
+        color: #fff;
+        font-size: 1.2rem;
+        transform: translateY(-1px);
+      }
+
+      .letter {
+        position: absolute;
+        left: 7%;
+        right: 7%;
+        top: 12%;
+        bottom: 7%;
+        border-radius: 12px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.68)),
+          var(--paper);
+        box-shadow: 0 12px 24px rgba(80, 25, 25, 0.17);
+        padding: 14px;
+        transform: translateY(31%);
+        transition: transform 1.05s cubic-bezier(0.2, 0.8, 0.2, 1);
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .gift {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(0.93) translateY(8px);
+        transition: opacity 0.65s ease 0.5s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s;
+      }
+
+      .caption {
+        position: absolute;
+        left: 50%;
+        bottom: -52px;
+        transform: translateX(-50%);
+        padding: 9px 16px;
+        border-radius: 999px;
+        background: rgba(255, 250, 245, 0.93);
+        border: 1px solid rgba(159, 31, 72, 0.2);
+        color: var(--rose-deep);
+        font-size: 0.92rem;
+        white-space: nowrap;
+        opacity: 0;
+        transition: opacity 0.45s ease 0.8s, transform 0.45s ease 0.8s;
+      }
+
+      .status {
+        margin-top: 64px;
+        text-align: center;
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+
+      .card.open {
+        animation: pulse 1.4s ease;
+      }
+
+      .card.open .flap {
+        transform: rotateX(180deg);
+      }
+
+      .card.open .seal {
+        opacity: 0;
+        transform: translate(-50%, -64%) scale(0.65);
+      }
+
+      .card.open .letter {
+        transform: translateY(-13%);
+      }
+
+      .card.open .gift {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+
+      .card.open .caption {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-2px);
+      }
+
+      .burst-heart {
+        position: absolute;
+        left: 50%;
+        top: 54%;
+        width: 14px;
+        height: 14px;
+        transform: translate(-50%, -50%) rotate(45deg);
+        background: rgba(220, 47, 104, 0.9);
+        opacity: 0;
+        animation: burst 900ms ease-out forwards;
+      }
+
+      .burst-heart::before,
+      .burst-heart::after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .burst-heart::before {
+        top: -7px;
+        left: 0;
+      }
+
+      .burst-heart::after {
+        top: 0;
+        left: -7px;
+      }
+
+      @keyframes burst {
+        0% {
+          opacity: 1;
+          transform: translate(-50%, -50%) rotate(45deg) scale(0.3);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(45deg) scale(1.25);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        40% {
+          transform: scale(1.012);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .title {
+          font-size: 1.2rem;
+          margin-bottom: 6px;
+        }
+
+        .hint {
+          font-size: 0.82rem;
+          padding: 0 12px;
+        }
+
+        .caption {
+          font-size: 0.82rem;
+          bottom: -48px;
+        }
+
+        .status {
+          margin-top: 58px;
+          font-size: 0.82rem;
+          padding: 0 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="aurora"></div>
+    <div class="sparkles" id="sparkles"></div>
+    <div class="hearts" id="hearts"></div>
+    <div class="burst" id="burst"></div>
+
+    <main class="scene">
+      <h1 class="title">Для найромантичнішого вечора</h1>
+      <p class="hint">Натисни на валентинку, щоб відкрити подарунок</p>
+
+      <div class="card" id="card" role="button" aria-label="Відкрити валентинку" tabindex="0">
+        <div class="envelope"></div>
+        <div class="flap"></div>
+        <div class="seal"></div>
+        <div class="letter">
+          <img class="gift" src="eh_1770210178_698343823bc3b.jpg" alt="Подарунок на виставу" />
+        </div>
+        <div class="caption">Подарунок на виставу</div>
+      </div>
+
+      <p class="status" id="status">Торкнись ще раз, щоб закрити валентинку</p>
+    </main>
+
+    <script>
+      const heartsContainer = document.getElementById("hearts");
+      const sparklesContainer = document.getElementById("sparkles");
+      const burstContainer = document.getElementById("burst");
+      const card = document.getElementById("card");
+      const status = document.getElementById("status");
+
+      const HEARTS_COUNT = 72;
+      const SPARKLES_COUNT = 48;
+
+      for (let i = 0; i < HEARTS_COUNT; i++) {
+        const heart = document.createElement("span");
+        heart.className = "heart";
+
+        const size = 8 + Math.random() * 20;
+        const left = Math.random() * 100;
+        const duration = 6 + Math.random() * 8;
+        const delay = Math.random() * -15;
+        const drift = `${-70 + Math.random() * 140}px`;
+
+        heart.style.left = `${left}%`;
+        heart.style.width = `${size}px`;
+        heart.style.height = `${size}px`;
+        heart.style.animationDuration = `${duration}s`;
+        heart.style.animationDelay = `${delay}s`;
+        heart.style.setProperty("--x-drift", drift);
+        heart.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+
+        heartsContainer.appendChild(heart);
+      }
+
+      for (let i = 0; i < SPARKLES_COUNT; i++) {
+        const spark = document.createElement("span");
+        spark.className = "sparkle";
+
+        spark.style.left = `${Math.random() * 100}%`;
+        spark.style.top = `${Math.random() * 100}%`;
+        spark.style.animationDuration = `${2 + Math.random() * 3.5}s`;
+        spark.style.animationDelay = `${Math.random() * -4}s`;
+
+        sparklesContainer.appendChild(spark);
+      }
+
+      function createBurst() {
+        for (let i = 0; i < 22; i++) {
+          const item = document.createElement("span");
+          item.className = "burst-heart";
+          const angle = (Math.PI * 2 * i) / 22;
+          const distance = 70 + Math.random() * 110;
+          const x = Math.cos(angle) * distance;
+          const y = Math.sin(angle) * distance;
+
+          item.style.setProperty("--x", `${x}px`);
+          item.style.setProperty("--y", `${y}px`);
+          item.style.animationDelay = `${Math.random() * 110}ms`;
+          item.style.width = `${10 + Math.random() * 8}px`;
+          item.style.height = item.style.width;
+
+          burstContainer.appendChild(item);
+          setTimeout(() => item.remove(), 1000);
+        }
+      }
+
+      function toggleCard() {
+        const isOpening = !card.classList.contains("open");
+        card.classList.toggle("open");
+
+        status.textContent = card.classList.contains("open")
+          ? "Ще один дотик - і конверт знову закриється"
+          : "Торкнись ще раз, щоб відкрити подарунок";
+
+        if (isOpening) {
+          createBurst();
+        }
+      }
+
+      card.addEventListener("click", toggleCard);
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleCard();
+        }
+      });
+    </script>
+  </body>
+</html>
